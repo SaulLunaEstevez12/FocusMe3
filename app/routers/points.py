@@ -19,6 +19,8 @@ def points_ledger(id_usuario: int = Path(...), limit: int = Query(50)):
                         ORDER BY ts DESC;""" % (limit, "%s"), (id_usuario,))
         rows = cur.fetchall() or []
     return {"ok": True, "items": rows}
+
+
 @router.get("/{id_usuario}/redemptions")
 def redemptions_history(
     id_usuario: int = Path(...),
